@@ -92,7 +92,11 @@
 
 ##### `patroni_log_loggers`
 + Description:
-+ Default: `[{ module: "patroni.postmaster", level: "WARNING" }`,`{ module: "urllib3",            level: "DEBUG" }]`
++ Default:
+```
+- { module: "patroni.postmaster", level: "WARNING" }
+- { module: "urllib3",            level: "DEBUG"   }
+```
 
 ##### `patroni_restapi_listen`
 + Description:
@@ -276,7 +280,16 @@
 
 ##### `patroni_bootstrap_dcs_standby_cluster`
 + Description:
-+ Default: `[{ option: "host", value: "" }, { option: "port", value: "" }, { option: "primary_slot_name", value: "" }, { option: "create_replica_methods", value: "" }, { option: "restore_command", value: "" }, { option: "archive_cleanup_command", value: "" }, { option: "recovery_min_apply_delay", value: "" }]`
++ Default:
+```
+- { option: "host",                     value: "" } 
+- { option: "port",                     value: "" }
+- { option: "primary_slot_name",        value: "" }
+- { option: "create_replica_methods",   value: "" }
+- { option: "restore_command",          value: "" }
+- { option: "archive_cleanup_command",  value: "" }
+- { option: "recovery_min_apply_delay", value: "" }
+```
 
 ##### `patroni_bootstrap_dcs_postgresql_use_pg_rewind`
 + Description:
@@ -288,7 +301,19 @@
 
 ##### `patroni_bootstrap_dcs_postgresql_parameters`
 + Description:
-+ Default: `[{ option: "max_connections", value: "100" }, { option: "max_locks_per_transaction", value: "64" }, { option: "max_worker_processes", value: "8" }, { option: "max_prepared_transactions", value: "0" }, { option: "wal_level", value: "replica" }, { option: "wal_log_hints", value: "on" }, { option: "track_commit_timestamp", value: "off" }, { option: "max_wal_senders", value: "10" }, { option: "max_replication_slots", value: "10" }, { option: "wal_keep_segments", value: "8" }]`
++ Default:
+```
+- { option: "max_connections",           value: "100" }
+- { option: "max_locks_per_transaction", value: "64" }
+- { option: "max_worker_processes",      value: "8" }
+- { option: "max_prepared_transactions", value: "0" }
+- { option: "wal_level",                 value: "replica" }
+- { option: "wal_log_hints",             value: "on" }
+- { option: "track_commit_timestamp",    value: "off" }
+- { option: "max_wal_senders",           value: "10" }
+- { option: "max_replication_slots",     value: "10" }
+- { option: "wal_keep_segments",         value: "8" }
+```
 
 ##### `patroni_bootstrap_dcs_postgresql_recovery_conf`
 + Description:
@@ -320,7 +345,11 @@
 
 ##### `patroni_bootstrap_initdb`
 + Description:
-+ Default: `[{ option: "encoding", value: "UTF8" }, { option: "data-checksums" }]`
++ Default: 
+```
+- { option: "encoding", value: "UTF8" }
+- { option: "data-checksums" }
+```
 
 ##### `patroni_bootstrap_pg_hba`
 + Description:
@@ -336,7 +365,11 @@
 
 ##### `patroni_bootstrap_users`
 + Description:
-+ Default: `[{ name: "{{ patroni_superuser_username }}", password: "{{ patroni_superuser_password }}", options: [] }, { name: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}", options: ['replication'] }]`
++ Default:
+```
+- { name: "{{ patroni_superuser_username }}",   password: "{{ patroni_superuser_password }}",   options: [] }
+- { name: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}", options: ['replication'] }
+```
 
 ##### `patroni_postgresql_use_unix_socket`
 + Description:
@@ -352,11 +385,22 @@
 
 ##### `patroni_postgresql_authentication`
 + Description:
-+ Default: `[{ type: "superuser", username: "{{ patroni_superuser_username }}",   password: "{{ patroni_superuser_password }}" }, { type: "replication", username: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}" }]`
++ Default:
+```
+- { type: "superuser",   username: "{{ patroni_superuser_username }}",   password: "{{ patroni_superuser_password }}" }
+- { type: "replication", username: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}" }
+```
 
 ##### `patroni_postgresql_callbacks`
 + Description:
-+ Default: `[{ event: "on_reload", script: "" }, { event: "on_restart", script: "" }, { event: "on_role_change", script: "" }, { event: "on_start", script: "" }, { event: "on_stop", script: "" }]`
++ Default:
+```
+- { event: "on_reload", script: "" }
+- { event: "on_restart", script: "" }
+- { event: "on_role_change", script: "" }
+- { event: "on_start", script: "" }
+- { event: "on_stop", script: "" }
+```
 
 ##### `patroni_postgresql_create_replica_methods`
 + Description:
@@ -416,4 +460,11 @@
 
 ##### `patroni_tags`
 + Description:
-+ Default: `[{ name: "nofailover", value: "false" }, { name: "noloadbalance", value: "false" }, { name: "clonefrom", value: "false" }, { name: "nosync", value: "false" }, { name: "replicatefrom", value: "" }]`
++ Default:
+```
+- { name: "nofailover",    value: "false" }
+- { name: "noloadbalance", value: "false" }
+- { name: "clonefrom",     value: "false" }
+- { name: "nosync",        value: "false" }
+- { name: "replicatefrom", value: "" }
+```
