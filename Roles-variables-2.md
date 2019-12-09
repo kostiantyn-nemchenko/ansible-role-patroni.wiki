@@ -433,63 +433,63 @@
 ```
 
 ##### `patroni_postgresql_create_replica_methods`
-+ Description:
++ Description: An ordered list of the create methods for turning a Patroni node into a new replica. "basebackup" is the default method; other methods are assumed to refer to scripts, each of which is configured as its own config item. See custom replica creation methods documentation for further explanation
 + Default: `['basebackup']`
 
 ##### `patroni_postgresql_pgbackrest`
-+ Description:
++ Description: List of pgBackRest method specific options
 + Default: `[]`
 
 ##### `patroni_postgresql_wal_e`
-+ Description:
++ Description: List of WAL-E method specific options
 + Default: `[]`
 
 ##### `patroni_postgresql_basebackup`
-+ Description:
++ Description: List of pg_basebackup method specific options
 + Default: `[]`
 
 ##### `patroni_postgresql_recovery_conf`
-+ Description:
++ Description: List of additional configuration settings written to recovery.conf when configuring follower
 + Default: `[]`
 
 ##### `patroni_postgresql_custom_conf`
-+ Description:
++ Description: Path to an optional custom postgresql.conf file, that will be used in place of postgresql.base.conf. The file must exist on all cluster nodes, be readable by PostgreSQL and will be included from its location on the real postgresql.conf. Note that Patroni will not monitor this file for changes, nor backup it. However, its settings can still be overridden by Patroni’s own configuration facilities - see dynamic configuration for details
 + Default: `""`
 
 ##### `patroni_postgresql_parameters`
-+ Description:
++ Description: List of PostgreSQL configuration settings (GUCs)
 + Default: `[{ option: "unix_socket_directories", value: "/var/run/postgresql" }]`
 
 ##### `patroni_postgresql_pg_hba`
-+ Description:
++ Description: List of lines that Patroni will use to generate pg_hba.conf. This parameter has higher priority than `{{ patroni_bootstrap_pg_hba }}`
 + Default: `[]`
 
 ##### `patroni_postgresql_pg_ctl_timeout`
-+ Description:
++ Description: How long should pg_ctl wait when doing start, stop or restart
 + Default: `60`
 
 ##### `patroni_postgresql_remove_data_directory_on_rewind_failure`
-+ Description:
++ Description: If this option is enabled, Patroni will remove the PostgreSQL data directory and recreate the replica. Otherwise it will try to follow the new leader
 + Default: `false`
 
 ##### `patroni_postgresql_remove_data_directory_on_diverged_timelines`
-+ Description:
++ Description: Patroni will remove the PostgreSQL data directory and recreate the replica if it notices that timelines are diverging and the former master can not start streaming from the new master. This option is useful when pg_rewind can not be used
 + Default: `false`
 
 ##### `patroni_watchdog_mode`
-+ Description:
++ Description: Possible values are `off`, `automatic` or `required`. When `off` watchdog is disabled. When `automatic` watchdog will be used if available, but ignored if it is not. When `required` the node will not become a leader unless watchdog can be successfully enabled
 + Default: `automatic`
 
 ##### `patroni_watchdog_device`
-+ Description:
++ Description: Path to watchdog device
 + Default: `/dev/watchdog`
 
 ##### `patroni_watchdog_safety_margin`
-+ Description:
++ Description: Number of seconds of safety margin between watchdog triggering and leader key expiration
 + Default: `5`
 
 ##### `patroni_tags`
-+ Description:
++ Description: List of Patroni [tags](https://patroni.readthedocs.io/en/stable/SETTINGS.html#tags) to assign to the current cluster member
 + Default:
 ```
 - { name: "nofailover",    value: "false" }
