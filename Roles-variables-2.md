@@ -26,8 +26,18 @@
 + Description:
 + Default: 
 ```
-- { name: "setuptools",                 state: "latest",  umask: "0022", executable: "pip3" }
-- { name: "patroni[{{ patroni_dcs }}]", state: "present", umask: "0022", executable: "pip3" }
+- {
+    name: "setuptools",
+    state: "latest",
+    umask: "0022",
+    executable: "pip3" 
+  }
+- {
+    name: "patroni[{{ patroni_dcs }}]",
+    state: "present",
+    umask: "0022",
+    executable: "pip3"
+  }
 ```
 
 ##### `patroni_replication_username`
@@ -367,8 +377,16 @@
 + Description:
 + Default:
 ```
-- { name: "{{ patroni_superuser_username }}",   password: "{{ patroni_superuser_password }}",   options: [] }
-- { name: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}", options: ['replication'] }
+- {
+    name: "{{ patroni_superuser_username }}",
+    password: "{{ patroni_superuser_password }}",
+    options: []
+  }
+- {
+    name: "{{ patroni_replication_username }}",
+    password: "{{ patroni_replication_password }}",
+    options: ['replication']
+  }
 ```
 
 ##### `patroni_postgresql_use_unix_socket`
@@ -387,8 +405,16 @@
 + Description:
 + Default:
 ```
-- { type: "superuser",   username: "{{ patroni_superuser_username }}",   password: "{{ patroni_superuser_password }}" }
-- { type: "replication", username: "{{ patroni_replication_username }}", password: "{{ patroni_replication_password }}" }
+- {
+    type: "superuser",
+    username: "{{ patroni_superuser_username }}",
+    password: "{{ patroni_superuser_password }}"
+  }
+- {
+    type: "replication", 
+    username: "{{ patroni_replication_username }}",
+    password: "{{ patroni_replication_password }}"
+  }
 ```
 
 ##### `patroni_postgresql_callbacks`
